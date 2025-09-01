@@ -1,0 +1,34 @@
+<div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
+  <div class="bg-white rounded-lg shadow-lg p-6 w-96 relative">
+
+    <button
+      class="absolute top-2 right-2 text-gray-500 hover:text-black cursor-pointer"
+      (click)="close.emit()">
+      ✖
+    </button>
+
+    <h2 class="text-xl font-bold mb-2">
+      {{ pokemon.name | titlecase }}
+    </h2>
+
+    <img [src]="pokemon.sprites.front_default"
+         alt="{{ pokemon.name }}"
+         class="w-32 mx-auto" />
+
+    <p class="text-gray-600 my-2">{{ pokemon.description }}</p>
+
+    <h3 class="font-semibold mt-2">Types:</h3>
+    <ul class="flex gap-2">
+      @for (type of pokemon.types; track $index) {
+        <li class="bg-blue-200 px-2 py-1 rounded">{{ type }}</li>
+      }
+    </ul>
+
+    <h3 class="font-semibold mt-2">Abilities:</h3>
+    <ul class="list-disc list-inside">
+      @for (ability of pokemon.abilities; track $index) {
+        <li>{{ ability }}</li>
+      }
+    </ul>
+  </div>
+</div>
